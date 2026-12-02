@@ -1,0 +1,48 @@
+// TIS 003RC · Prima de riesgo de varianza en el Nasdaq 100 — Trade It Simple
+// Idea de Bollerslev, Tauchen & Zhou (2009). Gráfico DIARIO del Nasdaq 100 (NDX / US100 o QQQ).
+// Prima = VIX² / 12 − (volatilidad realizada de 21 sesiones, anualizada, en %)² / 12.
+// Compra: la prima supera su percentil 60 de los últimos 2 años (504 sesiones).
+// Venta:  la prima cae por debajo de su percentil 40, o han pasado 21 sesiones desde la entrada.
+// Las órdenes se ejecutan en la APERTURA del día siguiente a la señal (como el robot de MT5).
+// Tamaño: arriesgar un 2 % del capital con una distancia de 2 ATR(14), sin apalancar nunca.
+// Nota: el motor empieza a calcular los percentiles con 252 sesiones; TradingView necesita las 504 completas,
+// así que aquí la primera señal llega un año más tarde. Después, la regla es la misma.
+//@version=5
+strategy("TIS 003RC · Prima de varianza NDX", overlay = true, initial_capital = 10000, pyramiding = 0,
+     margin_long = 100, process_orders_on_close = false)
+
+simboloVix = input.symbol("CBOE:VIX", "VIX")
+ventana    = input.int(21,    "Volatilidad realizada (sesiones)", minval = 5)
+rodante    = input.int(504,   "Historia para los percentiles (sesiones)", minval = 100)
+pctEntrada = input.float(60,  "Percentil de entrada", minval = 1, maxval = 99)
+pctSalida  = input.float(40,  "Percentil de salida",  minval = 1, maxval = 99)
+maxBarras  = input.int(21,    "Salida por tiempo (sesiones)", minval = 1)
+riesgo     = input.float(2.0, "Riesgo por operación (% del capital)", minval = 0.1, step = 0.1)
+kAtr       = input.float(2.0, "Múltiplo del ATR", minval = 0.5, step = 0.5)
+lenAtr     = input.int(14,    "Periodo del ATR", minval = 2)
+
+vix    = request.security(simboloVix, "D", close, lookahead = barmerge.lookahead_off)
+r      = math.log(close / close[1])
+rvPct  = ta.stdev(r, ventana, false) * math.sqrt(252) * 100
+prima  = vix * vix / 12 - rvPct * rvPct / 12
+qEnt   = ta.percentile_linear_interpolation(prima, rodante, pctEntrada)
+qSal   = ta.percentile_linear_interpolation(prima, rodante, pctSalida)
+entrada = prima > qEnt
+salida  = prima < qSal
+atr     = ta.atr(lenAtr)
+
+// Colchón del 3 %: la orden se llena en la apertura siguiente; si abre por encima del cierre, una cantidad
+// calculada al cierre costaría más que el capital y TradingView la rechazaría sin avisar.
+cantidad = math.min(strategy.equity * riesgo / 100 / (kAtr * atr), strategy.equity * 0.97 / close)
+
+var int barraEntrada = na
+if strategy.position_size > 0 and strategy.position_size[1] == 0
+    barraEntrada := bar_index      // vela en la que se llenó la compra (su apertura)
+porTiempo = strategy.position_size > 0 and not na(barraEntrada) and bar_index + 1 - barraEntrada >= maxBarras
+
+if strategy.position_size > 0 and (salida or porTiempo)
+    strategy.close("Largo", comment = salida ? "Prima baja" : "21 sesiones")
+else if strategy.position_size == 0 and entrada
+    strategy.entry("Largo", strategy.long, qty = cantidad, comment = "Prima alta")
+
+plotshape(entrada and strategy.position_size == 0, "Señal de compra", shape.triangleup, location.belowbar, color.new(#16a34a, 0), size = size.tiny)

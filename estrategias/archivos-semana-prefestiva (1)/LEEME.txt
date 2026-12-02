@@ -1,0 +1,14 @@
+TIS 004RC · Semana pre-festiva en la bolsa de EE. UU. · Trade It Simple
+
+Archivos de la estrategia:
+
+- TIS_004RC_SEMANA_PREFESTIVA_US.ex5  -> robot listo para MetaTrader 5 (va en MQL5/Experts).
+- TIS_004RC_SEMANA_PREFESTIVA_US.mq5  -> código fuente del robot, por si quieres verlo o compilarlo.
+- TIS_004RC_SEMANA_PREFESTIVA_US.set  -> configuración lista. Se carga en la pestaña Parámetros del robot.
+- TIS_004RC_SEMANA_PREFESTIVA_US.pine -> la misma estrategia para TradingView (Pine Script).
+
+Dónde se pone: tres gráficos en H1, uno por índice: NDX, SP500 y WS30.
+El robot opera 3 minutos antes del cierre de la sesión.
+El mismo robot y el mismo .set en los tres; cada uno opera un tercio del capital.
+
+Recuerda: pruébala primero en tu cuenta demo.

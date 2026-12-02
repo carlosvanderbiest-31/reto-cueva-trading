@@ -1,0 +1,9 @@
+; TIS 003RC · Prima de varianza NDX — parámetros del robot para el RETO (Trade It Simple).
+; Se carga en: un gráfico de NDX en D1. Pestaña Parámetros → Cargar → este fichero.
+; La regla no se toca. Para cambiar el tamaño, cambia solo InpRiesgoPct (o el peso, InpPesoCartera).
+; Frenos: el robot se para si la cuenta cae un 30 % desde su máximo o un 6 % en un día; para rearmarlo, InpRearmarFrenos=true y luego false.
+InpRiesgoPct=2.0
+InpMaxTotalDD=30.0
+InpMaxDailyDD=6.0
+InpDiagnostico=false
+InpTopeNocionalConjunto=500.0

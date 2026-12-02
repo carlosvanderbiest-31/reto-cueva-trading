@@ -1,0 +1,17 @@
+; 073 Double Seven (Connors & Alvarez 2009) sobre SMH - inputs de produccion segun reportes/entrega_reto_2026-10/ESPEC_EA.md (2026-10-24). Regla canonica: NO OPTIMIZAR.
+InpNEntrada=7
+InpNSalida=7
+InpSMA=200
+InpRiesgoPct=2.0
+InpKATR=2.0
+InpATRPeriodo=14
+InpTope=1.0
+InpPesoCartera=1.0
+InpSimbolo=
+InpMagic=100073
+InpDesviacionPts=30
+InpPush=true
+InpLatido=true
+InpHoraLatido=23:30
+InpEtiqueta=073_SMH_real
+InpDiagnostico=false

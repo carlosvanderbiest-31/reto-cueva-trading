@@ -1,0 +1,24 @@
+; TIS 004RC Semana pre-festiva NYSE (d=5): el robot de la 071 con InpD=5. 100 % del capital, un tercio por indice (InpRiesgoPct=100: manda InpTope=1).
+; Inputs de PRODUCCION (Darwinex). El mismo .set en los tres graficos (NDX, SP500, WS30): InpPesoCartera=0.3333 reparte el capital entre las tres patas.
+; Regla d=5, sma=200 (NO OPTIMIZAR). Si en Parametros ves InpD=1, este .set no se ha cargado.
+InpD=5
+InpSMA=200
+InpRiesgoPct=100.0
+InpKATR=2.0
+InpATRPeriodo=14
+InpTope=1.0
+InpPesoCartera=0.3333
+InpSimbolo=
+InpMagic=100079
+InpDesviacionPts=30
+InpMinAntesCierre=3
+InpCierreMedioDia=20:15
+InpMaxIntentos=3
+InpCerrarHuerfana=true
+InpTimerSeg=60
+InpPush=true
+InpLatido=true
+InpHoraLatido=23:30
+InpEtiqueta=
+InpDiagnostico=false
+InpAutoTest=false

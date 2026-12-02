@@ -1,0 +1,17 @@
+TIS 003RC · Prima de varianza en el Nasdaq 100 · Trade It Simple
+
+Archivos de la estrategia:
+
+- TIS_003RC_VRP_NDX_LIVE.ex5  -> robot listo para MetaTrader 5 (va en MQL5/Experts).
+- TIS_003RC_VRP_NDX_LIVE.mq5  -> código fuente del robot, por si quieres verlo o compilarlo.
+- TIS_003RC_VRP_NDX_LIVE.set  -> configuración del Reto (riesgo 2 % con 2 ATR). Se carga en la pestaña Parámetros del robot.
+- TIS_003RC_VRP_NDX.pine      -> la misma estrategia para TradingView (Pine Script).
+- Importar_VIX_custom.ex5 / .mq5 -> script solo para el Strategy Tester (va en MQL5/Scripts). Crea el símbolo VIX.N con el histórico.
+
+Dónde se pone: un gráfico de NDX en D1 (diario).
+
+IMPORTANTE: el robot descarga solo el VIX del CBOE cada día. Para que pueda hacerlo,
+en MetaTrader 5 ve a Herramientas -> Opciones -> Asesores Expertos, marca
+"Permitir WebRequest para las siguientes URL" y agrega:
+https://cdn.cboe.com
+

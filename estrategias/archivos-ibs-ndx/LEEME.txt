@@ -1,0 +1,12 @@
+TIS 005RC · IBS en el Nasdaq 100 · Trade It Simple
+
+Archivos de la estrategia:
+
+- TIS_005RC_IBS_NDX_LIVE.ex5  -> robot listo para MetaTrader 5 (va en MQL5/Experts).
+- TIS_005RC_IBS_NDX_LIVE.mq5  -> código fuente del robot, por si quieres verlo o compilarlo.
+- TIS_005RC_IBS_NDX_RETO.set  -> configuración del Reto (riesgo 2 % con 2 ATR). Se carga en la pestaña Parámetros del robot.
+- TIS_005RC_IBS_NDX.pine      -> la misma estrategia para TradingView (Pine Script).
+
+Dónde se pone: un gráfico de NDX en D1 (diario).
+
+Recuerda: pruébala primero en tu cuenta demo.

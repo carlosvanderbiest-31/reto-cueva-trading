@@ -1,0 +1,20 @@
+; TIS 015 IBS NDX - .set del alumno del RETO (005RC): 2 % de riesgo con 2 ATR. Gráfico NDX D1. Regla canónica: no se optimiza.
+
+InpIBSEntrada=0.2
+InpIBSSalida=0.8
+InpSMA=200
+InpRiesgoPct=2.0
+InpKATR=2.0
+InpATRPeriodo=14
+InpTope=1.0
+InpPesoCartera=1.0
+InpSimbolo=
+InpMagic=100015
+InpDesviacionPts=30
+InpMinAntesCierre=0
+InpCierreMedioDia=20:15
+InpPush=false
+InpLatido=true
+InpHoraLatido=23:30
+InpEtiqueta=
+InpDiagnostico=false

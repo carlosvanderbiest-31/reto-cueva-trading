@@ -1,0 +1,36 @@
+// TIS 005RC · IBS en el Nasdaq 100 — Trade It Simple
+// Idea de Pagonidis (2013), «The IBS Effect». Gráfico DIARIO del Nasdaq 100 (NDX / US100).
+// IBS = (cierre − mínimo) / (máximo − mínimo): dónde cierra el día dentro de su rango (0 = en el mínimo, 1 = en el máximo).
+// Compra: el IBS está por debajo de 0,20 y el cierre está por encima de la media de 200.
+// Venta:  el IBS pasa de 0,80.
+// Las órdenes se ejecutan en la APERTURA del día siguiente a la señal (como el robot de MT5).
+// Tamaño: arriesgar un 2 % del capital con una distancia de 2 ATR(14), sin apalancar nunca.
+//@version=5
+strategy("TIS 005RC · IBS Nasdaq 100", overlay = true, initial_capital = 10000, pyramiding = 0,
+     margin_long = 100, process_orders_on_close = false)
+
+ibsEntrada = input.float(0.2, "IBS de entrada (por debajo)", minval = 0.0, maxval = 1.0, step = 0.05)
+ibsSalida  = input.float(0.8, "IBS de salida (por encima)",  minval = 0.0, maxval = 1.0, step = 0.05)
+lenMedia   = input.int(200,   "Media larga (filtro)",        minval = 10)
+riesgo     = input.float(2.0, "Riesgo por operación (% del capital)", minval = 0.1, step = 0.1)
+kAtr       = input.float(2.0, "Múltiplo del ATR",            minval = 0.5, step = 0.5)
+lenAtr     = input.int(14,    "Periodo del ATR",             minval = 2)
+
+rango   = high - low
+ibs     = rango > 0 ? (close - low) / rango : 0.5
+media   = ta.sma(close, lenMedia)
+atr     = ta.atr(lenAtr)
+entrada = ibs < ibsEntrada and close > media
+salida  = ibs > ibsSalida
+
+// Colchón del 3 %: la orden se llena en la apertura siguiente; si abre por encima del cierre, una cantidad
+// calculada al cierre costaría más que el capital y TradingView la rechazaría sin avisar.
+cantidad = math.min(strategy.equity * riesgo / 100 / (kAtr * atr), strategy.equity * 0.97 / close)
+
+if strategy.position_size > 0 and salida
+    strategy.close("Largo", comment = "IBS alto")
+else if strategy.position_size == 0 and entrada
+    strategy.entry("Largo", strategy.long, qty = cantidad, comment = "IBS bajo")
+
+plot(media, "Media 200", color = color.new(#8a8f98, 0), linewidth = 2)
+plotshape(entrada and strategy.position_size == 0, "Señal de compra", shape.triangleup, location.belowbar, color.new(#16a34a, 0), size = size.tiny)

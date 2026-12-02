@@ -1,0 +1,21 @@
+; 076 King Keltner (Pruitt & Hill 2003) sobre XAUUSD / XAGUSD (oro y plata, 1/2 cada uno) - inputs de produccion (ESPEC_EA.md, 2026-10-25). Un grafico por simbolo, este mismo .set en los dos (InpSimbolo vacio = el del grafico). El crudo (XTIUSD) sale el 2026-10-25: con el swap historico de la curva ya perdia en el tramo de construccion. Regla canonica: NO OPTIMIZAR. SOLO LARGOS desde 2026-10-25 (InpSoloLargos=true).
+InpKKn=40
+InpKKk=1.0
+InpSoloLargos=true
+InpRiesgoPct=2.0
+InpKATR=2.0
+InpATRPeriodo=14
+InpTope=1.0
+InpPesoCartera=0.5
+InpModoEjecucion=1
+InpSimbolo=
+InpMagic=100076
+InpDesviacionPts=30
+InpHoraLiquida=10
+InpHoraLimpieza=23
+InpMinLimpieza=50
+InpPush=true
+InpLatido=true
+InpHoraLatido=23:30
+InpEtiqueta=
+InpDiagnostico=false
