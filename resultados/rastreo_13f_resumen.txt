@@ -1,0 +1,48 @@
+
+################ Duquesne Family Office LLC ################
+13F mas reciente: 2026-11-16 (vs 2026-08-14) | posiciones: 61 | valor total: 4,470,867
+TOP 10 posiciones (% de la cartera):
+   29.2%  Natera Inc                         [REDUCE]
+    9.1%  Seagate Technology Hldngs Pl       [AUMENTA]
+    6.9%  Amazon Com Inc                     [AUMENTA]
+    4.3%  Fox Corp                           [AUMENTA]
+    4.2%  Insmed Inc                         [REDUCE]
+    4.0%  Ypf Sociedad Anonima               [AUMENTA]
+    3.6%  Unity Software Inc                 [AUMENTA]
+    3.5%  Sea Ltd                            [AUMENTA]
+    2.8%  Ishares Inc                        [REDUCE]
+    2.4%  Cdw Corp                           [REDUCE]
+NUEVAS posiciones este trimestre (17):
+    1.4%  Somnigroup International Inc
+    1.0%  Newmont Corp
+    1.0%  Barrick Mng Corp
+    0.9%  Agnico Eagle Mines Ltd
+    0.8%  Western Digital Corp
+    0.7%  Applovin Corp
+    0.7%  Space Exploration Techn Corp
+    0.6%  Ttm Technologies Inc
+Posiciones VENDIDAS por completo: 46
+
+################ SOROS FUND MANAGEMENT LLC ################
+13F mas reciente: 2026-11-13 (vs 2026-08-14) | posiciones: 253 | valor total: 8,508,315,961
+TOP 10 posiciones (% de la cartera):
+    7.9%  SELECT SECTOR SPDR TR              [AUMENTA]
+    4.0%  INTEL CORP                         [AUMENTA]
+    3.8%  SPDR SERIES TRUST                  [NUEVA]
+    3.5%  TAIWAN SEMICONDUCTOR MANUFAC       [REDUCE]
+    3.2%  NVIDIA CORPORATION                 [REDUCE]
+    3.1%  AMAZON COM INC                     [REDUCE]
+    2.9%  SELECT SECTOR SPDR TR              [NUEVA]
+    2.8%  ISHARES TR                         [NUEVA]
+    2.6%  PG&amp;E CORP                      [AUMENTA]
+    2.4%  ALPHABET INC                       [AUMENTA]
+NUEVAS posiciones este trimestre (93):
+    3.8%  SPDR SERIES TRUST
+    2.9%  SELECT SECTOR SPDR TR
+    2.8%  ISHARES TR
+    2.2%  EXPEDIA GROUP INC
+    2.1%  ZSCALER INC
+    1.1%  WORKDAY INC
+    1.1%  ALNYLAM PHARMACEUTICALS INC
+    0.9%  MARKETAXESS HLDGS INC
+Posiciones VENDIDAS por completo: 98
