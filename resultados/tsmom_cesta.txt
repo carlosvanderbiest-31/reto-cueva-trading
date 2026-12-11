@@ -1,0 +1,18 @@
+########## TSMOM CESTA (largo/corto) · cripto + oro/plata + ETFs ##########
+Activos: GLD, SLV, SPY, QQQ, IBB, MTUM, BTC, ETH | L=100d | vol objetivo 20% | coste 0.15%/cambio
+Periodo cartera: 2000-05-30 -> 2026-12-11 | corte 70% 2020-07-30
+
+[TODO] CAGR   0.94% | vol  16.2% | Sharpe 0.14 | caida max  -57.2% | años+ 56%
+
+[DENTRO 70%] CAGR  -1.14% | vol  15.3% | Sharpe 0.00 | caida max  -57.2% | años+ 52%
+
+[FUERA 30%] CAGR   5.96% | vol  18.2% | Sharpe 0.41 | caida max  -36.7% | años+ 71%
+
+=== Rendimiento en episodios BAJISTAS (cesta vs comprar y mantener SPY) ===
+  2018 Q4       : cesta  +17.5%  |  SPY  -13.5%
+  Crash 2020    : cesta  -28.3%  |  SPY  -33.4%
+  Bajista 2022  : cesta   +5.0%  |  SPY  -18.2%
+
+=== 4 numeros TIS (rachas largo/corto de la cesta, FUERA DE MUESTRA) ===
+  FB=0.98 (FALLA) | ops=2083 (PASA) | caida cartera=-36.7% (FALLA) | FB sin mejor=0.94 (FALLA)
+  VEREDICTO FUERA DE MUESTRA: 1/4
