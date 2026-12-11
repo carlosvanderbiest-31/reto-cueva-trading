@@ -1,0 +1,6 @@
+NRPL BGeometrics (bitcoin-data.com, gratis)
+Filas: 1461 | rango: 2022-12-11 -> 2026-12-10
+Nulos por columna: {'fecha': 0, 'realized_profit_usd': 0, 'realized_loss_usd': 0, 'nrpl_usd': 0, 'pl_ratio': 0}
+Dias NRPL negativo (compra): 448 (30.7%) | positivo (venta): 1011 (69.2%)
+nrpl_usd min: -7.123e+09 | max: 1.053e+10
+Guardado: C:\Users\carlo\Downloads\Trading\Mi trading\mi-cueva-tis\datos\btc_nrpl_bgeometrics.csv

@@ -1,0 +1,39 @@
+Dias con NRPL + precio: 1416 | 2022-12-11 -> 2026-10-26 | corte 70% en 2025-08-28
+
+########## AED NRPL contrario · BTC diario ##########
+
+=== Senal: COMPRA literal (NRPL<0)  n_total=335  (lado compra) ===
+   H |     n |  media_senal |  media_base |       dif
+  10 |   123 |      0.03245 |     0.02000 |   0.01245
+  20 |   123 |      0.05074 |     0.04313 |   0.00762
+  30 |   123 |      0.06605 |     0.06649 |  -0.00044
+JUICIO H=20d:
+  1) casos=123 -> PASA (>=30)
+  2) senal +5.074% vs base +4.313% = +0.762% -> PASA
+  3) placebo 22.6% -> FALLA (<5%)
+  4) anios a favor 3/3 -> PASA  {2023: np.float64(3.66), 2024: np.float64(7.63), 2025: np.float64(4.81)}
+  VEREDICTO: 3/4
+
+=== Senal: COMPRA extremo (z<=-1.0)  n_total=57  (lado compra) ===
+   H |     n |  media_senal |  media_base |       dif
+  10 |     9 |      0.04897 |     0.02000 |   0.02897
+  20 |     9 |      0.08658 |     0.04313 |   0.04345
+  30 |     9 |      0.08479 |     0.06649 |   0.01830
+JUICIO H=20d:
+  1) casos=9 -> FALLA (>=30)
+  2) senal +8.658% vs base +4.313% = +4.345% -> PASA
+  3) placebo 13.5% -> FALLA (<5%)
+  4) anios a favor 1/1 -> PASA  {2025: np.float64(4.95)}
+  VEREDICTO: 2/4
+
+=== Senal: VENTA extremo (z>=1.5)  n_total=96  (lado venta) ===
+   H |     n |  media_senal |  media_base |       dif
+  10 |    78 |      0.02220 |     0.02000 |   0.00220
+  20 |    78 |      0.04655 |     0.04313 |   0.00342
+  30 |    78 |      0.08007 |     0.06649 |   0.01359
+JUICIO H=20d:
+  1) casos=78 -> PASA (>=30)
+  2) senal +4.655% vs base +4.313% = +0.342% -> FALLA
+  3) placebo 62.1% -> FALLA (<5%)
+  4) anios a favor 0/3 -> FALLA  {2023: np.float64(4.34), 2024: np.float64(5.44), 2025: np.float64(1.42)}
+  VEREDICTO: 1/4
