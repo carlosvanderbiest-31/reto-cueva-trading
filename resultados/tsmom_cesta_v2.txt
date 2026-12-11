@@ -1,0 +1,12 @@
+########## CESTA TSMOM v2 (GENERAL) · mensual + objetivo vol cartera ##########
+Activos: GLD, SLV, SPY, QQQ, IBB, MTUM, BTC, ETH | L=100d | vol cartera obj 12% | coste 0.15%/cambio
+Periodo: 2000-08-28 -> 2026-12-11 | corte 70% 2020-08-14
+
+tramo        |    CAGR |    vol | Sharpe |   caida |  años+ || SPY CAGR SPY caida
+TODO         |   4.56% |  13.2% |   0.40 |  -32.0% |    63% ||    7.12%    -55.2%
+DENTRO 70%   |   4.62% |  13.3% |   0.41 |  -32.0% |    62% ||    5.71%    -55.2%
+FUERA 30%    |   4.42% |  13.0% |   0.40 |  -21.7% |    71% ||   10.50%    -24.5%
+
+=== 4 numeros TIS (rachas, FUERA DE MUESTRA) ===
+  FB=1.39 (PASA) | ops=119 (PASA) | caida cartera=-21.7% (FALLA) | FB sin mejor=1.19 (PASA)
+  VEREDICTO FUERA DE MUESTRA: 3/4

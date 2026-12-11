@@ -29,4 +29,17 @@ tendencia de 100 días es lenta para crashes rápidos (2020).
 Siguiente paso: versión con rebalanceo semanal/mensual (menos whipsaw), objetivo de volatilidad de CARTERA
 (capar caída al 15-20%) y quizá una tendencia más rápida para crashes; validar cada cambio fuera de muestra.
 
-Archivos: codigo/tsmom_cesta.py · resultados/tsmom_cesta.txt
+## Fase 05/06 · Mejora v2 (enfoque GENERAL) · codigo/tsmom_cesta_v2.py
+Agente / skill: optimizar / robustez
+Qué se hizo: reevaluada como estrategia GENERAL (todo régimen, no solo bajista) con dos mejoras:
+rebalanceo MENSUAL (menos whipsaw) y objetivo de volatilidad de la CARTERA al 12% (capa la caída).
+Resultado (FUERA DE MUESTRA): CAGR 4.42%, vol 13.0%, Sharpe 0.40, caída −21.7%, años+ 71%. Comparada con
+comprar y mantener SPY: menos retorno en el bull (4.4% vs 10.5%) pero la mitad de caída que el SPY histórico
+(−55%). 4 números: FB=1.39, ops=119, FB sin mejor=1.19, caída −21.7% → 3/4 (solo falla la caída, por 1.7 pts).
+Supuestos: posición de fin de mes mantenida el mes siguiente; vol de cartera objetivo 12% (tope x2); coste 0.15%.
+Veredicto: 3/4 (NO APRUEBA aún, pero MUY cerca). El único fallo es la caída, que es palanca de RIESGO
+(bajar el objetivo de vol), no de la señal. Es el lead más fuerte del reto hasta ahora.
+Siguiente paso: Fase 06 robustez formal (costes ×2, Monte Carlo, años malos) y Fase 07 decidir el objetivo de
+vol que deja la caída bajo 20% viendo el coste en retorno. Validar cada cambio fuera de muestra.
+
+Archivos: codigo/tsmom_cesta.py · codigo/tsmom_cesta_v2.py · resultados/tsmom_cesta.txt · resultados/tsmom_cesta_v2.txt

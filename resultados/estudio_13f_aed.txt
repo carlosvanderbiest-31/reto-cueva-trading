@@ -1,0 +1,14 @@
+Eventos (nuevas posiciones >= 1.0% de cartera): 162 | filings 2023-05-12 -> 2026-11-16
+Con ticker mapeado (OpenFIGI): 148 eventos | 118 tickers unicos
+
+ H(dias) |    n |  exceso medio vs SPY | % positivos
+      21 |  101 |                0.79% |       42.6%
+      63 |  101 |               -0.45% |       39.6%
+     126 |   95 |               -0.70% |       40.0%
+
+=== JUICIO H=63 dias (exceso sobre SPY) ===
+  1) eventos=101 -> PASA (>=30)
+  2) exceso medio -0.45% -> FALLA (>0: baten al SPY)
+  3) placebo 77.6% -> FALLA (<5%)
+  4) años positivos 3/4 -> PASA  {2023: np.float64(2.8), 2024: np.float64(2.9), 2025: np.float64(-5.9), 2026: np.float64(5.4)}
+  VEREDICTO: 2/4
