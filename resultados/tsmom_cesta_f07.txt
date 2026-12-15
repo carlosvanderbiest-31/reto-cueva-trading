@@ -1,0 +1,17 @@
+########## FASE 07 · TAMAÑO Y RIESGO · Cesta TSMOM v2 ##########
+Objetivo: caida fuera de muestra < 20% y robusta (MC % caminos < 20% alto). Coste normal 0.15%.
+
+vol_obj |   CAGR |   vol | Sharpe |   caida |   FB |  ops | 4num | MC %<20% | MC caida p5
+     6% |  2.31% |  6.6% |   0.38 |  -11.4% | 1.39 |  119 | 4/4 |      89% |      -22.9%
+     8% |  2.99% |  8.8% |   0.38 |  -15.0% | 1.39 |  119 | 4/4 |      70% |      -29.6%
+    10% |  3.65% | 10.9% |   0.38 |  -18.5% | 1.39 |  119 | 4/4 |      46% |      -35.8%
+    12% |  4.42% | 13.0% |   0.40 |  -21.7% | 1.39 |  119 | 3/4 |      27% |      -40.9%
+
+Elegido (mayor retorno que cumple caida<20% robusta): vol objetivo 6%
+  Coste en retorno vs 12%: CAGR 4.42% -> 2.31% | caida -21.7% -> -11.4%
+
+=== Validacion del elegido (6%) a COSTES x2 (0.30%) ===
+  CAGR=1.84% | caida=-12.7% | FB=1.30 | FB_sin=1.11 | ops=119 | 3/4 | MC %<20%=86%
+
+=== 4 numeros del elegido (coste normal, fuera de muestra) ===
+  FB=1.39 | ops=119 | caida=-11.4% | FB_sin=1.19 -> 4/4

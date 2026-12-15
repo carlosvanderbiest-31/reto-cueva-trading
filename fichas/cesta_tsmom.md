@@ -54,4 +54,16 @@ la caída supera el 20% de forma consistente y a costes ×2 baja a 2/4. La seña
 Siguiente paso: Fase 07 · bajar el objetivo de volatilidad de la cartera hasta dejar la caída < 20% de forma
 robusta (no solo un camino), midiendo el coste en retorno; revalidar fuera de muestra con costes ×2.
 
-Archivos: codigo/tsmom_cesta.py · codigo/tsmom_cesta_v2.py · codigo/tsmom_cesta_robustez.py · resultados/tsmom_cesta.txt · resultados/tsmom_cesta_v2.txt · resultados/tsmom_cesta_robustez.txt
+## Fase 07 · Tamaño y riesgo · codigo/tsmom_cesta_f07.py
+Agente / skill: (se construye en el Reto)
+Qué se hizo: barrido del objetivo de volatilidad de la CARTERA (6/8/10/12%) buscando caída < 20% robusta
+(Monte Carlo), midiendo el coste en retorno. Validación del elegido a costes ×2.
+Resultado (fuera de muestra): 6% → CAGR 2.31%, caída −11.4%, FB 1.39, 4/4, MC 89% de caminos < 20%.
+8% → 4/4 pero MC 70%; 10% → 4/4 pero MC 46%; 12% → 3/4, MC 27%. Elegido 6% (único robusto). A costes ×2:
+CAGR 1.84%, caída −12.7%, FB 1.30, MC 86% → aguanta (roza el 4º número por coste).
+Supuestos: objetivo de vol de cartera 6%; el FB (1.39) es igual en todos los niveles (la señal no cambia, solo el riesgo).
+Veredicto: APRUEBA 4/4 fuera de muestra y robusto (al 6% de vol objetivo). Primera idea del reto que completa
+el pipeline 01→07. Precio: retorno modesto (CAGR ~2.3%, Sharpe ~0.38) y sensibilidad a costes.
+Siguiente paso: Fase 08 · puesta en marcha (demo, servidor, seguimiento) — no hay agente aún; se construye en el Reto.
+
+Archivos: codigo/tsmom_cesta.py · codigo/tsmom_cesta_v2.py · codigo/tsmom_cesta_robustez.py · codigo/tsmom_cesta_f07.py · resultados/tsmom_cesta.txt · resultados/tsmom_cesta_v2.txt · resultados/tsmom_cesta_robustez.txt · resultados/tsmom_cesta_f07.txt
