@@ -23,13 +23,15 @@
 #include <Trade/Trade.mqh>
 CTrade trade;
 
+#define MAXW 1024   // tope de la ventana de vol (segunda dimension fija de ret_hist)
+
 //--- SIMBOLOS: ajusta los nombres EXACTOS a los de tu broker ---
-input string Sym1 = "SP500";    // SPY  -> indice SP500
-input string Sym2 = "NAS100";   // QQQ  -> indice NASDAQ 100
-input string Sym3 = "XAUUSD";   // GLD  -> oro
-input string Sym4 = "XAGUSD";   // SLV  -> plata
-input string Sym5 = "BTCUSD";   // BTC
-input string Sym6 = "ETHUSD";   // ETH
+input string Sym1 = "SP500.";       // SPY  -> indice SP500   (nombre VTMarkets, con punto)
+input string Sym2 = "NAS100.";      // QQQ  -> indice NASDAQ 100 (con punto)
+input string Sym3 = "XAUUSD-VIP";   // GLD  -> oro
+input string Sym4 = "XAGUSD-VIP";   // SLV  -> plata
+input string Sym5 = "BTCUSD";       // BTC
+input string Sym6 = "ETHUSD";       // ETH
 
 //--- PARAMETROS DE LA REGLA (los validados; no los toques sin revalidar) ---
 input int    L            = 100;    // lookback de tendencia (dias)
@@ -104,9 +106,10 @@ void Rebalancear()
   {
    int need = L + VolN + 5;                        // historial D1 necesario
    double posw[6];                                 // signo*peso por activo
-   double ret_hist[6][];                           // retornos diarios recientes (para vol de cartera)
+   double ret_hist[6][MAXW];                       // retornos diarios recientes (para vol de cartera)
    bool   ok[6];
    int    m_ret = VolN;                            // ventana comun de retornos para la vol de cartera
+   if(m_ret > MAXW) m_ret = MAXW;                  // no exceder la 2a dimension fija
 
    for(int i=0;i<g_n;i++)
      {
@@ -141,8 +144,7 @@ void Rebalancear()
       if(w>LevCap) w=LevCap;
       posw[i] = signo*w;
 
-      // guardar retornos para la vol de cartera
-      ArrayResize(ret_hist[i],m_ret);
+      // guardar retornos para la vol de cartera (2a dimension fija)
       for(int k=0;k<m_ret;k++) ret_hist[i][k]=rr[k];
       ok[i]=true;
      }
