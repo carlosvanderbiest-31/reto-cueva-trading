@@ -24,7 +24,8 @@ def log(s=""):
     print(s); lineas.append(s)
 
 
-def main():
+def construir_cartera(cost_rt=COST_RT, tgt_vol_port=TGT_VOL_PORT):
+    """Construye la cartera TSMOM v2 y devuelve las series clave (reutilizable por robustez)."""
     series = {k: V1.cargar(t, f) for k, (t, f) in V1.ACTIVOS.items()}
     px = pd.DataFrame(series).sort_index()
     ret = px.pct_change()
@@ -35,14 +36,20 @@ def main():
     mensual = posw.resample("ME").last()
     posw_m = mensual.reindex(px.index, method="ffill").shift(1)
     turnover = posw_m.diff().abs()
-    net = posw_m * ret - turnover * COST_RT
+    net = posw_m * ret - turnover * cost_rt
     port_raw = net.mean(axis=1)
     # --- objetivo de volatilidad de la CARTERA ---
     rvol = port_raw.rolling(VOL_N).std() * np.sqrt(ANN)
-    scale = (TGT_VOL_PORT / rvol).clip(upper=SCALE_CAP).shift(1)
+    scale = (tgt_vol_port / rvol).clip(upper=SCALE_CAP).shift(1)
     port = (port_raw * scale).dropna()
     corte = port.index[int(len(port) * SPLIT)]
     spy = ret["SPY"].reindex(port.index).dropna()
+    return dict(net=net, posw_m=posw_m, port=port, corte=corte, spy=spy)
+
+
+def main():
+    d = construir_cartera()
+    net, posw_m, port, corte, spy = d["net"], d["posw_m"], d["port"], d["corte"], d["spy"]
 
     log("########## CESTA TSMOM v2 (GENERAL) · mensual + objetivo vol cartera ##########")
     log(f"Activos: {', '.join(V1.ACTIVOS)} | L={L}d | vol cartera obj {TGT_VOL_PORT:.0%} | coste {COST_RT*100:.2f}%/cambio")

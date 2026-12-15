@@ -42,4 +42,16 @@ Veredicto: 3/4 (NO APRUEBA aún, pero MUY cerca). El único fallo es la caída, 
 Siguiente paso: Fase 06 robustez formal (costes ×2, Monte Carlo, años malos) y Fase 07 decidir el objetivo de
 vol que deja la caída bajo 20% viendo el coste en retorno. Validar cada cambio fuera de muestra.
 
-Archivos: codigo/tsmom_cesta.py · codigo/tsmom_cesta_v2.py · resultados/tsmom_cesta.txt · resultados/tsmom_cesta_v2.txt
+## Fase 06 · Robustez · codigo/tsmom_cesta_robustez.py
+Agente / skill: robustez
+Qué se hizo: costes ×2, Monte Carlo (2000 caminos, bloques de 21 días, sobre fuera de muestra) y años malos.
+Resultado: Costes ×2 → FB 1.30, caída −23.9%, CAGR 3.5% (2/4), sensible a costes. Monte Carlo → CAGR p5 −1.6%,
+mediana +4.6%, p95 +11.4%, 88% de caminos positivos; caída mediana −23.9%, solo 27% de caminos < 20%. Años:
+63% positivos, peor 2023 (−17%), ganancia repartida (2013 +48%, 2017 +31%, 2020 +21%, 2024 +22%, 2025 +19%).
+Supuestos: bootstrap por bloques de 21 días sobre retornos OOS; coste normal 0.15% y doble 0.30%.
+Veredicto: robustez PARCIAL. El RETORNO es robusto (88% positivo, repartido, no de un año), pero el RIESGO no:
+la caída supera el 20% de forma consistente y a costes ×2 baja a 2/4. La señal sirve; falla el tamaño/riesgo.
+Siguiente paso: Fase 07 · bajar el objetivo de volatilidad de la cartera hasta dejar la caída < 20% de forma
+robusta (no solo un camino), midiendo el coste en retorno; revalidar fuera de muestra con costes ×2.
+
+Archivos: codigo/tsmom_cesta.py · codigo/tsmom_cesta_v2.py · codigo/tsmom_cesta_robustez.py · resultados/tsmom_cesta.txt · resultados/tsmom_cesta_v2.txt · resultados/tsmom_cesta_robustez.txt

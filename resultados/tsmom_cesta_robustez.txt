@@ -1,0 +1,14 @@
+########## FASE 06 · ROBUSTEZ · Cesta TSMOM v2 ##########
+
+=== 1) Costes (fuera de muestra) ===
+  [normal 0.15%  ] FB=1.39 | ops=119 | caida=-21.7% | FB_sin=1.19 | 3/4 | CAGR=4.42% Sharpe=0.40
+  [x2 0.30%      ] FB=1.30 | ops=119 | caida=-23.9% | FB_sin=1.11 | 2/4 | CAGR=3.48% Sharpe=0.33
+
+=== 2) Monte Carlo (2000 caminos, bloques de 21 dias, sobre FUERA DE MUESTRA) ===
+  CAGR  p5=-1.61% | mediana= 4.62% | p95=11.35%
+  Caida p5(peor)= -40.9% | mediana= -23.9% | p95(mejor)= -15.4%
+  % caminos con CAGR>0: 88% | % con caida < 20%: 27%
+
+=== 3) Retorno por año (cartera completa) ===
+  2000:-10%  2001:+2%  2002:-3%  2003:+15%  2004:-3%  2005:-16%  2006:-3%  2007:-1%  2008:+4%  2009:+13%  2010:+14%  2011:+4%  2012:+4%  2013:+48%  2014:+7%  2015:-3%  2016:-8%  2017:+31%  2018:+3%  2019:+5%  2020:+21%  2021:+14%  2022:+4%  2023:-17%  2024:+22%  2025:+19%  2026:-4%
+  Peor año: 2023 (-17.4%) | años positivos: 63%
