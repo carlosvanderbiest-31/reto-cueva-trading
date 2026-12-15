@@ -1,5 +1,7 @@
 # FICHA · IWM · RSI(2) reversión (idea A)
 
+Estado: CANDIDATA DE PORTAFOLIO (no validada individual: fase 06 en 3/4). Ver portafolio/candidatas.md.
+
 Regla: Compro IWM cuando el RSI(2) cierra < 10 Y el cierre está sobre su MA200; entro al open
 del día siguiente. Salgo al open del día siguiente cuando el cierre supera su MA5.
 Stop: entrada − 2×ATR(14) (elegido por la cueva a pedido del trader). Horario: diario, solo largos.
