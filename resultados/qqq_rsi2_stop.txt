@@ -1,0 +1,13 @@
+
+=== FASE 02 · AED (70% hasta 2018-07-10 00:00:00, sin stop, mide comportamiento) ===
+  H     senal      base   ventaja  casos
+  1    0.230%    0.004%    0.226%    259
+  3    0.323%    0.086%    0.237%    259
+  5    0.505%    0.165%    0.340%    259
+placebo H=5: p=0.053 (hace falta <0,05) · anios 14/19 (hace falta mitad) · casos 259
+VEREDICTO FASE 02: 3/4  (casos True, ventaja True, placebo False, anios True)
+
+=== FASE 04 · Backtest (1% riesgo, costes 0.02%/lado, corte 2018-07-10 00:00:00) ===
+DENTRO 70%: PF 1.46 · ops 270 · caidaMax 5.3% · PFsinMejor 1.44 · acierto 67% · 4/4
+FUERA 30%: PF 1.27 · ops 110 · caidaMax 3.8% · PFsinMejor 1.20 · acierto 64% · 3/4
+VEREDICTO FASE 04 (fuera de muestra): 3/4
