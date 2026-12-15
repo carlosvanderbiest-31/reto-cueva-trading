@@ -66,4 +66,31 @@ Veredicto: APRUEBA 4/4 fuera de muestra y robusto (al 6% de vol objetivo). Prime
 el pipeline 01→07. Precio: retorno modesto (CAGR ~2.3%, Sharpe ~0.38) y sensibilidad a costes.
 Siguiente paso: Fase 08 · puesta en marcha (demo, servidor, seguimiento) — no hay agente aún; se construye en el Reto.
 
-Archivos: codigo/tsmom_cesta.py · codigo/tsmom_cesta_v2.py · codigo/tsmom_cesta_robustez.py · codigo/tsmom_cesta_f07.py · resultados/tsmom_cesta.txt · resultados/tsmom_cesta_v2.txt · resultados/tsmom_cesta_robustez.txt · resultados/tsmom_cesta_f07.txt
+## Fase 08 · Puesta en marcha · programador (previo: revalidación cesta MT5)
+Agente / skill: (Fase 08 se construye en el Reto) · revalidación con motor v2
+Qué se hizo: plataforma elegida = MetaTrader 5 (el trader ya opera SP500/NAS100 en MT5). Su bróker tiene
+todos los activos menos IBB y MTUM, así que se recortó la cesta a 6 (SPY→SP500, QQQ→NAS100, GLD→XAUUSD,
+SLV→XAGUSD, BTC→BTCUSD, ETH→ETHUSD) y se REVALIDÓ fuera de muestra al 6% de vol (es una cesta distinta).
+Resultado (fuera de muestra, 6% vol): coste normal FB=1.60, ops=80, caída −12.3%, FB sin mejor 1.31 → 4/4,
+MC 90% < 20%. A costes ×2: FB=1.51, caída −12.7%, FB sin mejor 1.24 → 4/4, MC 88%. La cesta de 6 aguanta
+mejor que la de 8 (que a costes ×2 caía a 2/4): cripto + índices + metales son tendencias más limpias.
+Supuestos: mismos datos y motor que v2/f07; solo cambia el conjunto de activos (sin IBB ni MTUM).
+Veredicto: APRUEBA (4/4 fuera de muestra y a costes ×2). La cesta a desplegar en MT5 = la validada.
+Siguiente paso: puesta en marcha en 3 pasos (demo → servidor/VPS → seguimiento). El agente programador
+escribe el EA de MT5 (señal mensual = signo del retorno de 100 días, largo/corto, escalado a 6% de vol de
+cartera); el código NO revalida la regla, solo la ejecuta.
+
+Archivos: codigo/tsmom_cesta.py · codigo/tsmom_cesta_v2.py · codigo/tsmom_cesta_robustez.py · codigo/tsmom_cesta_f07.py · codigo/tsmom_cesta_mt5.py · resultados/tsmom_cesta.txt · resultados/tsmom_cesta_v2.txt · resultados/tsmom_cesta_robustez.txt · resultados/tsmom_cesta_f07.txt · resultados/tsmom_cesta_mt5.txt
+
+## Código · MetaTrader 5 · robots/cesta_tsmom.mq5
+Agente / skill: programador (NO es una fase; el código ejecuta la regla, no la valida).
+Qué se hizo: EA que, una vez al mes, lee el historial diario (D1) de los 6 símbolos, calcula por activo
+el signo del retorno de 100 días (largo/corto), lo escala a 20% de vol por activo (tope x3), escala la
+cartera a 6% de vol (tope x2) y fija cada posición a su fracción de equity (cierra y reabre al objetivo).
+Símbolos por defecto (ajustables como inputs): SP500, NAS100, XAUUSD, XAGUSD, BTCUSD, ETHUSD.
+Simplificaciones vs Python (declaradas): la vol de cartera se estima ex-ante con la posición actual sobre
+60 días (en Python usa la serie mensual histórica); tamaño por lotes redondeado al paso del bróker; sin
+stop fijo (así se validó); spread/swap reales del bróker pueden diferir del coste 0.15% del backtest.
+Veredicto: PENDIENTE (falta compilar en MetaEditor y probar en DEMO antes de real).
+Siguiente paso: compilar en MetaEditor, cargar en un gráfico D1 en cuenta DEMO y comparar 1-2 meses de
+operaciones con el backtest; luego VPS y seguimiento con regla de apagado si la caída supera lo validado.

@@ -1,0 +1,9 @@
+########## FASE 08 (previo) · CESTA TSMOM recortada a MetaTrader 5 ##########
+Activos MT5: GLD, SLV, SPY, QQQ, BTC, ETH | vol cartera obj 6% | fuera: IBB, MTUM
+Mapa a simbolos CFD: SPY->SP500, QQQ->NAS100, GLD->XAUUSD, SLV->XAGUSD, BTC->BTCUSD, ETH->ETHUSD
+
+=== 4 numeros fuera de muestra (coste normal 0.15% y x2) ===
+  [normal 0.15%  ] FB=1.60 | ops=80 | caida=-12.3% | FB_sin=1.31 | 4/4 | CAGR=2.87% Sharpe=0.47 | MC %<20%=90%
+  [x2 0.30%      ] FB=1.51 | ops=80 | caida=-12.7% | FB_sin=1.24 | 4/4 | CAGR=2.52% Sharpe=0.41 | MC %<20%=88%
+
+VEREDICTO cesta de 6 (MT5): 4/4 a coste normal, 4/4 a costes x2.
