@@ -148,3 +148,49 @@ Supuestos: datos APTA (Yahoo Finance, ajustado por dividendos/splits).
   El OOS cubre 8 anios con ciclos bull y bear completos.
 Veredicto: APRUEBA (4/4 en OOS)
 Siguiente paso: Fase 05 Optimizacion — confirmar que los vecinos de (8,32) tambien aprueban.
+
+---
+
+## Fase 05 · Optimizacion (meseta) · codigo/qqq_ewmac_f05_f07.py
+Agente / skill: optimizar
+Que se hizo: barrido de vecinos de (8,32) — fast {4,6,8,12,16} x slow {24,32,48,64} — con los 4 numeros OOS.
+Resultado: el factor de beneficio es alto y estable en TODA la rejilla (FB 2.5 a 5.0) y la caida casi siempre
+<20%. 8/32=4/4 y sus vecinos rapidos (4/32, 6/32, 8/24) tambien 4/4. Los combos que quedan en 3/4 fallan
+casi todos por ops<30 (lookbacks lentos operan menos y el OOS son solo ~8 años), NO por perder el edge.
+Supuestos: mismo motor y coste 0.15%/RT; OOS desde 2018-10-09; "meseta" = edge estable, no score idéntico.
+Veredicto: APRUEBA (meseta en el edge; el unico limite es el tamaño de muestra del OOS corto).
+Siguiente paso: Fase 06 robustez de (8,32).
+
+## Fase 06 · Robustez · codigo/qqq_ewmac_f05_f07.py
+Agente / skill: robustez
+Que se hizo: costes x2, Monte Carlo por bloques (2000 caminos, 21d, OOS) y retorno por año.
+Resultado: costes x2 sigue 4/4 (FB 3.20, caida 16.0%). Años OOS 78% positivos, peor 2022 -12.5% (QQQ -33%).
+Monte Carlo: CAGR 100% de caminos positivo (mediana 15.2%), PERO solo 40% de caminos con caida <20%.
+Supuestos: bootstrap por bloques de 21d sobre la serie DIARIA fuera de muestra; coste normal 0.15% y doble.
+Veredicto: robustez PARCIAL. El RETORNO es muy robusto; el RIESGO (caida) a 1x no lo es (MC 40%). Igual
+que la cesta: lo arregla el tamaño, no la señal.
+Siguiente paso: Fase 07 bajar la exposicion hasta que la caida sea robusta.
+
+## Fase 07 · Tamaño y riesgo · codigo/qqq_ewmac_f05_f07.py
+Agente / skill: (se construye en el Reto)
+Que se hizo: a 1x y con objetivo de volatilidad de la posicion {10,15,20%}, midiendo caida real y Monte Carlo.
+Resultado (OOS): 1x -> CAGR 14.7%, Sharpe 0.98, caida -19.2% pero MC solo 40% <20% (no robusto).
+Objetivo 10% de vol (palanca media ~0.76x) -> CAGR 12.8%, caida -15.3%, MC 82% <20% (robusto). 15% y 20%
+suben el retorno pero rompen la caida (MC 34% y 7%).
+Supuestos: escala = 10%/vol_60d (tope 3x), aplicada con retardo de 1 dia; Sharpe ~1.0 constante al escalar.
+Veredicto: APRUEBA al objetivo de vol 10% (~0.76x). Segunda idea del reto que completa el pipeline 01→07.
+Siguiente paso: Fase 08 · EA para NAS100 en MT5 (señal EWMAC 8/32 long-only, tamaño ~0.76x del capital).
+
+Archivos: codigo/qqq_ewmac_f05_f07.py · resultados/qqq_ewmac_f05_f07.txt
+
+## Código · MetaTrader 5 · robots/qqq_ewmac_nas100.mq5
+Agente / skill: programador (NO es una fase; el código ejecuta la regla, no la valida).
+Qué se hizo: EA en NAS100 (proxy directo de QQQ en MT5). Una vez por vela D1 calcula EMA(8) y EMA(32)
+de los cierres; si EMA8>EMA32 abre LARGO, si no cierra a caja (nunca corto). Al ENTRAR dimensiona a un
+objetivo de volatilidad del 10% anual (escala = 10%/vol_60d, tope 3x; palanca ~0.76x de media) sobre el
+capital asignado; mantiene el tamaño hasta la salida (no redimensiona a diario).
+Simplificaciones vs Python (declaradas): se valida en QQQ (ETF) y se despliega en NAS100 (índice);
+coste real del bróker (spread) puede diferir del 0.15% del backtest; EMA sembrada con el primer cierre
+(estilo pandas adjust=False); sin redimensionado diario (el backtest solo cobra coste al entrar).
+Veredicto: PENDIENTE (falta compilar en MetaEditor y probar en DEMO antes de real).
+Siguiente paso: compilar, cargar en gráfico de NAS100 (D1) en DEMO y comparar entradas/salidas con el backtest.

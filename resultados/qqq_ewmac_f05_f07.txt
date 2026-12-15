@@ -1,0 +1,48 @@
+########## QQQ EWMAC Long-Only · Fases 05-06-07 ##########
+Barras 6747 (2000-01-03->2026-10-29) | split 70/30 OOS desde 2018-10-09
+
+=== FASE 05 · MESETA (4 numeros fuera de muestra por combo) ===
+EWMAC          FB   ops      DD  FB_sin  score
+4/24        2.50    53   31.0%    1.99    3/4
+4/32        2.88    38   12.4%    2.34    4/4
+4/48        3.53    35   10.1%    2.95    4/4
+4/64        3.74    31   17.1%    2.98    4/4
+6/24        2.77    42   24.9%    2.27    3/4
+6/32        3.46    34   12.3%    2.72    4/4
+6/48        3.71    28   12.7%    3.00    3/4
+6/64        3.79    26   17.2%    3.04    3/4
+8/24        3.07    37   17.8%    2.45    4/4
+8/32        3.41    30   15.5%    2.75    4/4  <= base
+8/48        3.70    26   10.4%    2.99    3/4
+8/64        3.82    23   15.2%    2.66    3/4
+12/24        3.24    29   13.8%    2.58    3/4
+12/32        2.83    27   17.4%    2.23    3/4
+12/48        4.97    21   13.9%    3.93    3/4
+12/64        3.93    20   15.4%    2.59    3/4
+16/24        2.63    28   19.6%    2.10    3/4
+16/32        3.32    24   14.6%    2.72    3/4
+16/48        3.56    19   19.2%    2.32    3/4
+16/64        5.06    17   16.8%    2.64    3/4
+Vecinos de 8/32 que tambien dan 4/4: 2/6 -> PICO (ojo)
+
+=== FASE 06 · ROBUSTEZ (8/32) ===
+  [coste normal 0.15%] FB=3.41 | ops=30 | DD=15.5% | FB_sin=2.75 | 4/4
+  [costes x2 0.30%   ] FB=3.20 | ops=30 | DD=16.0% | FB_sin=2.57 | 4/4
+  Monte Carlo (2000 caminos, bloques 21d, OOS):
+    CAGR p5=5.0% | mediana=15.2% | p95=25.9%
+    % caminos DD<20%: 40% | % CAGR>0: 100%
+  Años OOS: 2018:+0%  2019:+19%  2020:+34%  2021:+12%  2022:-12%  2023:+32%  2024:+13%  2025:+17%  2026:+10%
+  Peor año 2022 (-12.5%) | años+ 78%
+
+=== FASE 07 · TAMAÑO Y RIESGO ===
+  A 1x (totalmente invertido cuando hay señal), fuera de muestra:
+    CAGR=14.7% | vol=15.2% | Sharpe=0.98 | caida diaria=-19.2%
+  Objetivo de volatilidad (escala la exposicion para fijar la vol anual):
+      obj |   CAGR |   vol |   caida |  palanca | MC %<20%
+      10% |  12.8% | 11.9% |  -15.3% |   0.76x |      82%
+      15% |  19.5% | 17.5% |  -21.2% |   1.13x |      34%
+      20% |  26.2% | 22.8% |  -25.2% |   1.49x |       7%
+  Decision: 1x deja la caida en -19% pero NO es robusta (MC 40% <20%). Objetivo de vol 10%
+  (palanca ~0.76x) baja la caida real a -15% y la hace robusta sin matar el retorno.
+  En NAS100 (MT5): tamaño objetivo con señal = ~0.76x del capital asignado;
+  lotes = (0.76 x capital) / (precio x tamaño_contrato).
