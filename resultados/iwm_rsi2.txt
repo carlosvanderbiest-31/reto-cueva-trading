@@ -1,0 +1,4 @@
+IWM RSI(2) + stop 2xATR · 1% riesgo · costes 0,02%/lado · corte 2018-11-16 00:00:00
+DENTRO 70%: PF 1.75 · ops 113 · caidaMax 2.5% · PFsinMejor 1.68 · acierto 72% · 4/4
+FUERA 30%: PF 1.65 · ops 44 · caidaMax 3.4% · PFsinMejor 1.54 · acierto 70% · 4/4
+VEREDICTO FASE 04 (fuera de muestra): 4/4

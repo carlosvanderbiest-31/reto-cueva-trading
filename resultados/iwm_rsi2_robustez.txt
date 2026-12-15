@@ -1,0 +1,7 @@
+IWM RSI(2) fase 06 · robustez · fuera de muestra 44 ops · semilla 42
+a. Costes x2 (0,04%/lado): FB 1.59  (>=1,1) OK
+b. Monte Carlo orden: caida p95 4.7%  (<30%) OK
+c. Remuestreo: FB p5 0.93  (>1) FALLA
+d. Anios: ganan 72% (>=50%), FB sin mejor anio (2024) 1.61 (>1) OK
+   por anio (R): 2001:+0.6, 2002:-2.0, 2003:+2.0, 2004:+2.7, 2005:-0.5, 2006:+2.5, 2007:-0.3, 2008:+0.2, 2009:+1.9, 2010:+2.0, 2011:+1.4, 2012:+1.7, 2013:+2.8, 2014:-1.0, 2015:+2.7, 2016:+2.1, 2017:+1.6, 2018:-0.7, 2019:-1.0, 2020:+0.5, 2021:+2.1, 2023:-1.6, 2024:+3.8, 2025:+1.6, 2026:+1.5
+VEREDICTO FASE 06: 3/4  NO APRUEBA

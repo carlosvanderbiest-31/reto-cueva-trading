@@ -1,0 +1,18 @@
+
+########## A · IWM RSI(2) ##########
+FASE 02 (70%): casos 145 · senal +0.613% · base +0.156% · ventaja +0.457% · placebo p=0.031 · anios 11/15 · 4/4
+DENTRO 70%: PF 1.70 · ops 138 · caidaMax 20.1% · PFsinMejor 1.64 · acierto 72% · 3/4
+FUERA 30%: PF 1.67 · ops 56 · caidaMax 11.6% · PFsinMejor 1.54 · acierto 77% · 4/4
+VEREDICTO fase 02: APRUEBA  (corte 2018-11-16 00:00:00)
+
+########## B · XAUUSD ruptura 20d ##########
+FASE 02 (70%): casos 115 · senal +0.767% · base +0.630% · ventaja +0.137% · placebo p=0.386 · anios 7/15 · 2/4
+DENTRO 70%: PF 1.78 · ops 101 · caidaMax 4.7% · PFsinMejor 1.56 · acierto 42% · 4/4
+FUERA 30%: PF 2.49 · ops 43 · caidaMax 2.6% · PFsinMejor 2.07 · acierto 44% · 4/4
+VEREDICTO fase 02: NO APRUEBA  (corte 2018-01-22 00:00:00)
+
+########## C · SPY gap -1% ##########
+FASE 02 (70%): casos 85 · senal +0.113% · base +0.042% · ventaja +0.071% · placebo p=0.363 · anios 5/9 · 3/4
+DENTRO 70%: PF 1.25 · ops 88 · caidaMax 5.7% · PFsinMejor 1.17 · acierto 52% · 3/4
+FUERA 30%: PF 1.03 · ops 64 · caidaMax 6.6% · PFsinMejor 0.97 · acierto 48% · 2/4
+VEREDICTO fase 02: NO APRUEBA  (corte 2016-09-06 00:00:00)
